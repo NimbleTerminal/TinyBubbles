@@ -319,7 +319,7 @@ through simulated connection states; it does not read real network status.
 preset and use More for top/bottom controls.
 
 The shared widget and both adapters have host tests. `make ci` also compiles
-the gallery with TinyGo 0.43 and checks the TinyTea widget adapters in firmware.
+the gallery with TinyGo 0.45 and checks the TinyTea widget adapters in firmware.
 
 ## Shared implementation
 

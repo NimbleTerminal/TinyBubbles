@@ -3,7 +3,7 @@
 <p>
     <a href="https://github.com/NimbleTerminal/TinyBubbles/actions/workflows/ci.yml"><img src="https://github.com/NimbleTerminal/TinyBubbles/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
     <a href="https://pkg.go.dev/nimbleterminal.dev/tinybubbles"><img src="https://pkg.go.dev/badge/nimbleterminal.dev/tinybubbles.svg" alt="Go Reference"></a>
-    <a href="https://tinygo.org"><img src="https://img.shields.io/badge/TinyGo-0.43%2B-blue" alt="TinyGo 0.43 or newer"></a>
+    <a href="https://tinygo.org"><img src="https://img.shields.io/badge/TinyGo-0.45%2B-blue" alt="TinyGo 0.45 or newer"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
@@ -13,7 +13,7 @@
 interactive terminal apps. TinyBubbles lets you use it on a tiny screen and try
 the same Go UI in your browser.
 
-Bubble Tea v2.1 is the primary runtime. [TinyTea](RUNTIMES.md) is an optional,
+Bubble Tea v2.3 is the primary runtime. [TinyTea](RUNTIMES.md) is an optional,
 smaller replacement with limited functionality. Both use the same cells,
 fonts, and renderer.
 
@@ -25,14 +25,14 @@ The preview renders the actual demo model and font on the desktop, enlarged 3×.
 The demo also runs on the **Adafruit ESP32-S3 Reverse TFT Feather**: D0 pops bubbles,
 D1 changes colors, and D2 pauses or resumes animation.
 
-Initialize any [`drivers.Displayer`](https://github.com/tinygo-org/drivers/blob/v0.36.0/displayer.go)
+Initialize any [`drivers.Displayer`](https://github.com/tinygo-org/drivers/blob/v0.37.0/displayer.go)
 in a device entry point, then pass it to the Bubble Tea display backend. Models
 use real Bubble Tea commands, timers, and messages. Views can provide plain text
 or reusable cell buffers with custom fonts, including large glyphs and counters.
 
 | Component | Description |
 | :--- | :--- |
-| [Bubble Tea backend](bubbletea/README.md) | Real Bubble Tea v2.1 Program with a Displayer renderer. |
+| [Bubble Tea backend](bubbletea/README.md) | Real Bubble Tea v2.3 Program with a Displayer renderer. |
 | [TinyTea](RUNTIMES.md) | Optional cooperative subset with a similar model API for smaller devices. |
 | [Widgets](widgets/README.md) | Lists, value and choice pickers, dialogs, progress, status, and scrollable text. |
 | [TinyCharts](tinycharts/README.md) | Sparklines, Braille/arc/box streamlines, bar charts, and logic analyzer waveforms. |
@@ -59,7 +59,7 @@ Explore the [demo gallery](#demo-apps), from individual widgets to a composed
 settings screen and an interactive layout playground. Hello World also lets you
 switch between Bubble Tea and TinyTea.
 
-To build firmware, install **TinyGo 0.43.0 or newer**:
+To build firmware, install **TinyGo 0.45.0 or newer**:
 
 ```sh
 make hello          # Bubble Tea Feather firmware (hello + settings)
@@ -187,8 +187,8 @@ There are five Go modules. Root checks do not run the nested modules' tests:
 
 | Module | Toolchain and role |
 | :--- | :--- |
-| Root | Go 1.23 language version; renderer, layout, widgets, `tinycharts`, `tinyhal`, and TinyTea; no Bubble Tea dependency. |
-| `bubbletea/` | Go 1.26.0 and TinyGo 0.43; Bubble Tea v2.1 firmware with portability patches. |
+| Root | Go 1.24 language version; renderer, layout, widgets, `tinycharts`, `tinyhal`, and TinyTea; no Bubble Tea dependency. |
+| `bubbletea/` | Go 1.26.0 and TinyGo 0.45; Bubble Tea v2.3 firmware with portability patches. |
 | `web/` | Go 1.26.8; reusable canvas, LEDs, Booba actions, and scaffold tool. |
 | `web/hello/` | Demo gallery consumer of the harness. TinyGo WASM uses a 128 KiB stack. |
 | `devices/terminal/` | Go 1.26.8; hello display in a terminal via ntpicture, native and `wasip1` with Go or TinyGo. |
@@ -228,7 +228,7 @@ Thanks to the [TinyGo](https://tinygo.org) community for the compiler,
 [TinyFont](https://github.com/tinygo-org/tinyfont).
 
 Thanks to tinyterm, tinypod, and tinygui for their embedded display work, and
-[Booba](https://github.com/NimbleMarkets/go-booba) for browser I/O and generated
+[Booba](https://github.com/NimbleTerminal/booba) for browser I/O and generated
 HTML controls.
 
 ## License

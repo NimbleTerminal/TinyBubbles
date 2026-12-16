@@ -5,8 +5,8 @@ import (
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
-	"github.com/NimbleMarkets/go-booba/actions/bubblehelp"
+	"nimbleterminal.dev/booba/actions"
+	"nimbleterminal.dev/booba/actions/bubblehelp"
 	bubbles "nimbleterminal.dev/tinybubbles"
 	"nimbleterminal.dev/tinybubbles/bubbletea/hello"
 	greeting "nimbleterminal.dev/tinybubbles/demo/hello"

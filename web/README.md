@@ -1,14 +1,13 @@
 # Browser harness for TinyGo displays
 
 `nimbleterminal.dev/tinybubbles/web` runs display applications in a browser through
-[Booba](https://github.com/NimbleMarkets/go-booba). It provides a canvas display,
+[Booba](https://github.com/NimbleTerminal/booba). It provides a canvas display,
 LEDs, HTML controls from a Bubbles help map, and a shared page and build scaffold.
 It does not require TinyBubbles cells, fonts, or the displaytea adapter.
 
-This is a separate Go 1.26.8 module. It pins Booba v0.9.1 and the Bubble Tea WASM
-fork at `c397c32a5074`. The root TinyBubbles module stays Go 1.23 with no Bubble
-Tea dependency. **Each application's web module must repeat the Bubble Tea
-replace directive** because Go does not inherit dependency replacements.
+The web module uses Go 1.26.8, Booba v0.14.0, and upstream Bubble Tea v2.3.0.
+When upgrading an existing app, remove the Bubble Tea `replace` directive
+and run `go mod tidy`. The root module uses Go 1.24 without Bubble Tea.
 
 ## Try the gallery
 
@@ -28,7 +27,7 @@ Go builds and builds without the archive omit it.
 Hello World shares the device model and renderer and supports Bubble Tea
 and TinyTea loops; the other demos use Bubble Tea. Switching runtime restarts
 the demo and keeps the display preset. Both runtimes are in the browser binary, so this does not compare
-firmware sizes. `make web-tinygo` builds with TinyGo 0.43, the Boehm garbage
+firmware sizes. `make web-tinygo` builds with TinyGo 0.45, the Boehm garbage
 collector (`-gc=boehm`), and a 128 KiB stack. CI uses the same build for the
 published demo.
 
@@ -51,10 +50,8 @@ In an existing web module, add these tools and the harness dependency:
 ```go
 tool (
     nimbleterminal.dev/tinybubbles/web/cmd/tinybubbles-web
-    github.com/NimbleMarkets/go-booba/cmd/booba-assets
+    nimbleterminal.dev/booba/cmd/booba-assets
 )
-
-replace charm.land/bubbletea/v2 => github.com/neomantra/bubbletea/v2 v2.0.0-20261009201241-c397c32a5074
 ```
 
 Require `nimbleterminal.dev/tinybubbles/web v0.2.0`, or use a local replace

@@ -8,7 +8,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
+	"nimbleterminal.dev/booba/actions"
 	"tinygo.org/x/drivers"
 
 	displaytea "nimbleterminal.dev/tinybubbles/bubbletea"

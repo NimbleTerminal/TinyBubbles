@@ -10,8 +10,8 @@ import (
 	"charm.land/bubbles/v2/help"
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
 	uv "github.com/charmbracelet/ultraviolet"
+	"nimbleterminal.dev/booba/actions"
 )
 
 type keys []key.Binding

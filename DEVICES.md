@@ -3,7 +3,7 @@
 [Back to the README](./README.md) · [API and memory guide](./API.md)
 
 The Reverse TFT Feather hello demo has been confirmed working on hardware.
-The Pico, Pico 2, and CLUE examples have been compiled with TinyGo v0.43.0;
+The Pico, Pico 2, and CLUE examples have been compiled with TinyGo v0.45.0;
 their physical display and button operation has not yet been verified.
 
 For the Feather, see the [hello demo and flashing instructions](./devices/feather-reverse-tft/README.md).
@@ -61,7 +61,7 @@ unrelated panels without checking their specifications.
 
 ## Build and flash
 
-Run commands from the repository root with TinyGo v0.43.0 or newer:
+Run commands from the repository root with TinyGo v0.45.0 or newer:
 
 ```sh
 make firmware

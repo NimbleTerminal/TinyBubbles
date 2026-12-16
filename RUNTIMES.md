@@ -3,7 +3,7 @@
 [Back to the README](README.md)
 
 TinyBubbles supplies display rendering, fonts, themes, and device-focused UI.
-**Bubble Tea v2.1 is the primary runtime.** TinyTea is an optional cooperative
+**Bubble Tea v2.3 is the primary runtime.** TinyTea is an optional cooperative
 replacement for smaller memory budgets. Both support small-screen widgets and
 custom cell views; choosing a runtime does not limit font sizes or layout.
 
@@ -23,7 +23,7 @@ custom cell views; choosing a runtime does not limit font sizes or layout.
 | Quit | Upstream Quit command | Quit command; directly sent QuitMsg queues shutdown for Step |
 | Errors | Run fails fast; adapter cancels on display failure | Run fails fast; a custom Step loop can retry display errors |
 | Terminal behavior | Terminal features unsupported by display backend | No terminal features |
-| Toolchains | TinyGo 0.43, Go 1.26; vendored portability patches | TinyGo 0.43; lightweight root module uses Go 1.23 language level |
+| Toolchains | TinyGo 0.45, Go 1.26; vendored portability patches | TinyGo 0.45; lightweight root module uses Go 1.24 language level |
 
 TinyTea is not binary-compatible with `tea.Model`. Change imports and recompile;
 models that use unsupported Bubble Tea helpers need adaptation. Libraries that
@@ -100,8 +100,8 @@ Bubble Tea-shaped API. See the [legacy lifecycle reference](API.md) for command
 queue and Step behavior, and the [Bubble Tea backend guide](bubbletea/README.md)
 for preparation, firmware builds, and measured resource costs.
 
-The existing Feather measurements are about 33 KiB flash / 13 KiB static RAM
-for the original cooperative demo versus 260 KiB / 91 KiB for Bubble Tea.
+TinyGo 0.45 reports about 38 KiB flash and 21 KiB static RAM for the original
+cooperative Feather demo and 309 KiB flash and 100 KiB static RAM for Bubble Tea.
 They exclude heap allocations and task stacks; the new TinyTea compatibility
 adapter adds code and allocates a fallback grid only for plain-text views, so
 these are not its exact footprint.

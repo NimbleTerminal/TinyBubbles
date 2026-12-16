@@ -4,7 +4,7 @@ TinyGo compiles Go for microcontrollers. Bubble Tea is a Go framework for
 interactive terminal apps. TinyBubbles brings Bubble Tea to small displays and
 runs the same UI in a browser for development.
 
-**Use Bubble Tea v2.1 by default.** TinyTea is an optional smaller runtime with
+**Use Bubble Tea v2.3 by default.** TinyTea is an optional smaller runtime with
 limited functionality. Read [RUNTIMES.md](RUNTIMES.md) before changing runtime
 behavior or dependencies.
 
@@ -45,7 +45,7 @@ for boards, and [web/README.md](web/README.md) for the browser bridge.
 ## Shared code and widgets
 
 - Keep the core small and free of terminal, OS, and browser dependencies.
-  TinyGo 0.43.0 is the minimum compiler; the root module uses Go 1.23 syntax.
+  TinyGo 0.45.0 is the minimum compiler; the root module requires Go 1.24 and uses Go 1.23 syntax.
 - Accept `drivers.Displayer`: `Size`, `SetPixel`, and `Display`. Detect optional
   `FillRectangle(..., color.RGBA) error` with a type assertion. Keep the pixel fallback.
 - Keep `machine`, buses, pins, power, and rotation in device mains or board packages with board
@@ -90,7 +90,7 @@ visible grid without ANSI interpretation. See [widgets/README.md](widgets/README
 Bubble Tea owns its event loop, commands, goroutines, and timers. Device code
 injects keys and custom messages through `Program.Send`. Use `CellView()`
 for styled cells and custom fonts; plain view content is clipped text without
-ANSI interpretation. The firmware backend uses upstream v2.1 plus patches in
+ANSI interpretation. The firmware backend uses upstream v2.3 plus patches in
 an ignored vendor directory. Run `make -C bubbletea prepare` after changing
 local dependencies; never patch the module cache or another checkout.
 
@@ -131,9 +131,8 @@ supplies host ticks, and uses TinyTea commands for quitting. It is not a general
 Bubble Tea command adapter. Keep TinyTea program calls on one host loop; JS
 callbacks enqueue input. Firmware uses `make hello`, `make settings`, or `make hello-tinytea`.
 
-- Keep Booba and its pinned Bubble Tea WASM fork in `web/go.mod`. The terminal
-  module also depends on go-booba, for Terminal Actions only. The firmware
-  module uses upstream v2.1. Root module replacements do not inherit web settings.
+- Use upstream Bubble Tea for firmware, web, and WASI. Keep Booba in
+  `web/go.mod` and use it for Terminal Actions in `devices/terminal`.
 - Use `displaytea.NewModel` when Booba owns the program. Pass its context and
   cell size to the program, check `Err()` after `Run`, and call `Close()`.
 - `WithoutRenderer()` still allows `tea.Raw` output. Keep Booba's input and
@@ -151,7 +150,6 @@ callbacks enqueue input. Firmware uses `make hello`, `make settings`, or `make h
   harness. Consumers generate pages with `go tool tinybubbles-web --assets`;
   only `index.html` and `style.css` may override generated page assets. Do not
   copy JavaScript, logos, notices, or licenses. Scaffold refreshes preserve `go.mod`.
-  Each consumer web module must repeat the Bubble Tea WASM replacement.
 - `WrapActions` uses Booba's eight-character hashed IDs and validates the initial OSC payload. Keep
   host tests for distinct binding IDs and the 2048-byte message limit. Keyboard input
   must be restricted to enabled bindings in the current help map, except in

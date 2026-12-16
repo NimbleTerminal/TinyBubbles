@@ -6,16 +6,14 @@ terminal. The TinyBubbles renderer draws into an RGBA framebuffer, and
 Kitty graphics where the terminal supports them, or as half-block cells elsewhere.
 It is a development target: the same model and fonts as the Feather, no hardware.
 
-The program builds natively and for WASI preview 1 with Go or TinyGo. The WASI
-builds need Bubble Tea's wasip1 stubs, so this module replaces Bubble Tea with the
-same fork commit that `web/go.mod` pins. The module uses ntpicture v0.1.0 and
-go-booba v0.10.0, including its `actions/termhost` package. Both dependencies
+The program builds natively and for WASI preview 1 with Go or TinyGo. Bubble Tea
+v2.3.0 supports WASI directly. The module uses ntpicture v0.3.1 and
+Booba v0.14.0 (`nimbleterminal.dev/booba`), including its `actions/termhost` package. Both dependencies
 are downloaded as Go modules; no sibling checkouts are needed.
 
 This target no longer imports NTCharts. ntpicture renders the pixels directly;
 pixterm remains a dependency of its comparison tests. ntcanvas provides terminal
-cell grids and is not needed for this pixel framebuffer. The embedded renderer
-and browser modules keep their existing dependencies.
+cell grids and is not needed for this pixel framebuffer.
 
 ## Build and run
 
@@ -25,7 +23,7 @@ TinyGo builds use the Boehm garbage collector (`-gc=boehm`).
 ```sh
 make build          # build/terminal/terminal (native)
 make build-wasip1   # build/terminal/terminal-go.wasm
-make build-tinygo   # build/terminal/terminal-tinygo.wasm, TinyGo 0.43 with Go 1.26.8
+make build-tinygo   # build/terminal/terminal-tinygo.wasm, TinyGo 0.45 with Go 1.26.8
 ./run.sh            # native
 ./run.sh wasip1
 ./run.sh tinygo
@@ -48,10 +46,10 @@ forced Kitty modes. Kitty checks also require image transmission and deletion.
 ## Buttons from the help map
 
 The program publishes its help map as Booba
-[Terminal Actions](https://github.com/NimbleMarkets/go-booba/blob/main/docs/TERMINAL_ACTIONS.md),
+[Terminal Actions](https://github.com/NimbleTerminal/booba/blob/main/docs/TERMINAL_ACTIONS.md),
 the OSC 7501 convention that Booba's browser terminal turns into buttons, with
 the same `bubblehelp` wrapper the web gallery uses. A plain terminal never answers
-the capability query, so go-booba's `termhost` wrapper answers it itself, takes the
+the capability query, so Booba's `termhost` wrapper answers it itself, takes the
 reports out of the output stream before they reach the terminal, and draws them as
 the button row. Clicks become ordinary key presses through the program loop, which
 is why the hello model needs no knowledge of the bar. Under Booba the wrapper steps

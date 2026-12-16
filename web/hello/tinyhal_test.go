@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
 	uv "github.com/charmbracelet/ultraviolet"
+	"nimbleterminal.dev/booba/actions"
 )
 
 type tinyhalTestLEDs struct {

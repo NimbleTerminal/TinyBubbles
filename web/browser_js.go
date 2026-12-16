@@ -10,7 +10,7 @@ import (
 	"syscall/js"
 
 	tea "charm.land/bubbletea/v2"
-	booba "github.com/NimbleMarkets/go-booba/wasm"
+	booba "nimbleterminal.dev/booba/wasm"
 )
 
 type CanvasDisplay struct {

@@ -5,6 +5,21 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, a minor
 release may change public APIs; the notes will say so.
 
+## Unreleased
+
+### Changed
+
+- **Booba module path.** The `web`, `web/hello`, `tinyghostty/web`, and
+  `devices/terminal` modules now depend on `nimbleterminal.dev/booba` v0.14.0
+  instead of the archived `github.com/NimbleMarkets/go-booba`. Import paths,
+  the `booba-assets` tool, the `tinybubbles-web` scaffold template, and the
+  docs are updated. Web and WASI builds now use upstream Bubble Tea v2.3.0.
+  Existing web apps can remove the Bubble Tea replacement from `go.mod`.
+- **Build requirements.** TinyGo drivers v0.37.0 require Go 1.24 in the root
+  module. CI uses TinyGo 0.45.0 and pins GitHub Actions to exact releases.
+- **Runtime dependencies.** Firmware uses Bubble Tea v2.3.0 and Bubbles
+  v2.2.2. The terminal target uses ntpicture v0.3.1.
+
 ## v0.2.0 - 2026-10-19
 
 New packages and targets. Existing v0.1.1 APIs are unchanged; the additions

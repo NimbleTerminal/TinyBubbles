@@ -1,9 +1,9 @@
 module nimbleterminal.dev/tinybubbles
 
-go 1.23.0
+go 1.24.0
 
 require (
-	tinygo.org/x/drivers v0.36.0
+	tinygo.org/x/drivers v0.37.0
 	tinygo.org/x/tinyfont v0.7.0
 )
 

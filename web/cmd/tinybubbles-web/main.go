@@ -43,14 +43,13 @@ go 1.26.8
 
 require (
  nimbleterminal.dev/tinybubbles/web %s
- github.com/NimbleMarkets/go-booba v0.9.1
+ nimbleterminal.dev/booba v0.14.0
 )
 
-replace charm.land/bubbletea/v2 => github.com/neomantra/bubbletea/v2 v2.0.0-20261009201241-c397c32a5074
 %s
 tool (
  nimbleterminal.dev/tinybubbles/web/cmd/tinybubbles-web
- github.com/NimbleMarkets/go-booba/cmd/booba-assets
+ nimbleterminal.dev/booba/cmd/booba-assets
 )
 `, *module, v, replacement)
 		if err := scaffold.WriteModule(flag.Arg(0), []byte(data)); err != nil {

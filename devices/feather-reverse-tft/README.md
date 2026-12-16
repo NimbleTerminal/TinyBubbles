@@ -6,7 +6,7 @@ original cooperative demo; build it with `make hello-tinytea`.
 
 For the **Adafruit ESP32-S3 Reverse TFT Feather, product 5691**. Uses the built-in
 240x135 ST7789 and three buttons; no extra wiring, network, or PSRAM is needed.
-Requires TinyGo **v0.43.0 or newer**.
+Requires TinyGo **v0.45.0 or newer**.
 
 The screen has a large greeting, rising bubble sprites, four color palettes,
 a pop counter, and pause/resume. The custom font draws doubled text and bubble
@@ -81,8 +81,8 @@ by the flasher; the desktop preview shows its updated layout.
 
 The font uses 6x8 cells: 40x16 cells, with seven spare vertical pixels. Reusable
 model and renderer grids occupy about 10 KiB combined; sprites need no separate
-pixel framebuffer. TinyGo v0.43.0 reports 34,218 bytes flash and 13,776 bytes static
-RAM for the initial build, excluding the grids, driver buffer, and other live
+pixel framebuffer. TinyGo v0.45.0 reports 38,664 bytes flash and 22,000 bytes static
+RAM for the cooperative build, excluding the grids, driver buffer, and other live
 heap allocations. These sizes can change with compiler settings.
 
 Sources:

@@ -2,8 +2,8 @@ package web
 
 import (
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
 	uv "github.com/charmbracelet/ultraviolet"
+	"nimbleterminal.dev/booba/actions"
 	"nimbleterminal.dev/tinybubbles/bubbletea/settings"
 	"testing"
 )

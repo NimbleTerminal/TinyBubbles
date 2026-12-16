@@ -54,14 +54,14 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 	return m, cmd
 }
-func (*Model) View() tea.View { return tea.NewView("TinyBubbles + Bubble Tea v2.1") }
+func (*Model) View() tea.View { return tea.NewView("TinyBubbles + Bubble Tea v2.3") }
 func (m *Model) CellView() *bubbles.Buffer {
 	view := m.greeting.View()
 	if view != nil {
 		w, h := view.Size()
 		// Identify this runtime on the physical screen while retaining the
 		// greeting's palette, large counter, and button hints.
-		title := "BUBBLE TEA 2.1"
+		title := "BUBBLE TEA 2.3"
 		if w < 36 {
 			title = "BUBBLE TEA"
 		}

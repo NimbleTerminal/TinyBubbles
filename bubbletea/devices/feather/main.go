@@ -47,7 +47,7 @@ func main() {
 			time.Sleep(5 * time.Millisecond)
 		}
 	}()
-	println("Starting Bubble Tea v2.1 on Displayer")
+	println("Starting Bubble Tea v2.3 on Displayer")
 	_, err = p.Run()
 	close(done)
 	if err != nil {

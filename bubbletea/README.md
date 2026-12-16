@@ -1,6 +1,6 @@
-# Bubble Tea v2.1 display backend
+# Bubble Tea v2.3 display backend
 
-This primary backend module runs the **actual `charm.land/bubbletea/v2` v2.1.0 Program**
+This primary backend module runs the **actual `charm.land/bubbletea/v2` v2.3.0 Program**
 with TinyBubbles' Displayer renderer. Bubble Tea owns the event loop, commands,
 goroutines, timers, and message delivery. The rendering core and optional [TinyTea replacement](../RUNTIMES.md) remain
 independent of Bubble Tea dependencies.
@@ -21,9 +21,8 @@ uses `WithoutRenderer()` and public model/program APIs.
 
 ## Build and test
 
-Use **TinyGo 0.43.0 and Go 1.26.x**. Go 1.27 currently fails to compile the
-Ultraviolet dependency's `hash/maphash` import with TinyGo 0.43. This module needs
-Go 1.26 because Bubble Tea v2.1 requires it; the root module remains Go 1.23.
+Use **TinyGo 0.45.0 and Go 1.26.x**. Bubble Tea requires Go 1.26.
+The root module requires Go 1.24.
 
 From this directory:
 
@@ -48,7 +47,7 @@ Go 1.26 patch release, or `TINYGO` to select the compiler binary.
 
 `./devices/feather` uses the same Reverse TFT Feather configuration and controls
 as the [working demo](../devices/feather-reverse-tft/README.md): D0 pop, D1 color,
-D2 pause. The top-left header reads **BUBBLE TEA 2.1**, identifying this runtime
+D2 pause. The top-left header reads **BUBBLE TEA 2.3**, identifying this runtime
 on the physical screen. `./devices/feather-settings` runs the composed
 [`settings`](settings/model.go) menu over `ButtonPoller`: D0 moves up/decreases
 (with hold-to-repeat), D1 moves down/increases (with hold-to-repeat), and D2
@@ -57,7 +56,7 @@ Building does not flash.
 
 ## Portability changes
 
-Unmodified upstream Bubble Tea v2.1 does **not** currently compile for this
+Unmodified upstream Bubble Tea v2.3 does **not** currently compile for this
 bare-metal target. `prepare.py` patches a disposable, ignored vendor directory;
 module caches and the user's Bubble Tea checkout are untouched. Run `make prepare`
 again after editing local dependencies. Third-party license files stay in vendor.
@@ -69,6 +68,8 @@ and cancelreader when TinyGo supplies the `baremetal` build tag. It also:
 2. Substitutes the no-op renderer for the terminal renderer on bare metal.
 3. Makes terminal input initialization return an explicit unsupported error;
    embedded applications must use `WithInput(nil)` and `Send`.
+4. Skips reading terminal query replies during shutdown. Opening a reader
+   there would pull the terminal input code back into firmware.
 
 The adapter sets these options automatically. Host builds retain upstream
 terminal implementations. `tea.Program.Run`, its event loop, command handling,
@@ -78,20 +79,18 @@ Process execution, OS signals, and terminal-only commands are outside its scope.
 
 ## Resource expectations
 
-Measured with TinyGo 0.43 / Go 1.26 on ESP32-S3:
+TinyGo 0.45.0 and Go 1.26.0 reported these sizes for the ESP32-S3 Feather.
 
 | Firmware | Flash bytes | Static RAM bytes |
 | --- | ---: | ---: |
-| Headless Bubble Tea probe | 242,285 | 88,192 |
-| Feather greeting with ST7789 and custom fonts | 265,718 | 93,464 |
+| Greeting with ST7789 and custom fonts | 316,760 | 102,208 |
+| Settings | 329,008 | 102,200 |
 
-These figures exclude dynamic heap use and task stacks and are not a minimum RAM
-guarantee. Keeping the terminal renderer and
-reader reachable exceeded internal RAM by approximately 1.9 MiB.
+These figures exclude dynamic heap use and task stacks.
 
 At 40x16 with 6x8 cells, the adapter fallback grid and renderer history cost
 roughly 10 KiB. A model supplying its own cell grid adds another 5 KiB, alongside
 driver buffers, fonts, and the Bubble Tea runtime. ESP32-S3 is the current compile target;
-small nRF52/RP2040 targets need separate measurements. The Feather firmware was flashed with MD5 verification and emitted its startup
+small nRF52/RP2040 targets need separate measurements. An earlier Feather build was flashed with MD5 verification and emitted its startup
 message over USB serial. Screen/button behavior and long-running heap use still
 need hardware validation before treating this as production-ready.

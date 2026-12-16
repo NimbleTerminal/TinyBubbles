@@ -10,9 +10,9 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/NimbleMarkets/go-booba/actions"
-	"github.com/NimbleMarkets/go-booba/actions/bubblehelp"
-	"github.com/NimbleMarkets/go-booba/actions/termhost"
+	"nimbleterminal.dev/booba/actions"
+	"nimbleterminal.dev/booba/actions/bubblehelp"
+	"nimbleterminal.dev/booba/actions/termhost"
 	"nimbleterminal.dev/ntpicture"
 	displaytea "nimbleterminal.dev/tinybubbles/bubbletea"
 	teamodel "nimbleterminal.dev/tinybubbles/bubbletea/hello"
