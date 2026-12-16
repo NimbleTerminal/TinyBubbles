@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: tinygo/tinygo:0.43.0
+      image: tinygo/tinygo:0.45.0
       # Actions writes runner-mounted files; the image defaults to a different UID.
       options: --user 0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Trust the mounted checkout for TinyGo VCS stamping
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26.8'
           cache-dependency-path: |
@@ -36,7 +36,7 @@ jobs:
       # The gallery adds its TinyGhostty tab when tinyghostty/lib/wasm holds
       # libghostty-vt, built from Ghostty with the Zig version it pins.
       - name: Check out Ghostty for libghostty-vt
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: ghostty-org/ghostty
           ref: v1.4.0
@@ -57,7 +57,7 @@ jobs:
       - name: Check that the gallery includes TinyGhostty
         run: |
           grep -q "Bundled native code: ghostty" build/web/THIRD_PARTY_NOTICES.txt
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: web-demo-tinygo
           path: build/web/
@@ -65,7 +65,7 @@ jobs:
           retention-days: 14
       - name: Package Pages site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: build/web/
           # Keep the local asset ownership manifest out of the published site.
@@ -76,21 +76,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: tinygo/tinygo:0.43.0
+      image: tinygo/tinygo:0.45.0
       # Actions writes runner-mounted files; the image defaults to a different UID.
       options: --user 0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Trust the mounted checkout for TinyGo VCS stamping
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26.0'
           cache-dependency-path: tinyghostty/go.sum
       - name: Install build tools
         run: apt-get update && apt-get install -y --no-install-recommends curl xz-utils
       - name: Check out Ghostty for libghostty-vt
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: ghostty-org/ghostty
           ref: v1.4.0
@@ -122,27 +122,27 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v6.0.0
       - name: Deploy browser gallery
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26.8'
           cache-dependency-path: |
             web/go.sum
             web/hello/go.sum
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
       - name: Test browser bridge and build WASM site
         run: make -C web test build
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: web-demo
           path: build/web/
@@ -152,8 +152,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26.x'
           cache-dependency-path: |
@@ -165,7 +165,7 @@ jobs:
         run: make -C devices/terminal check
       - name: Render desktop demos
         run: make hello-preview snapshot widgets-preview tinycharts-preview
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: demo-previews
           path: |
@@ -180,18 +180,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: tinygo/tinygo:0.43.0
+      image: tinygo/tinygo:0.45.0
       # Actions writes runner-mounted files; the image defaults to a different UID.
       options: --user 0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Trust the mounted checkout for TinyGo VCS stamping
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
       - name: Build all firmware with the minimum supported TinyGo
         run: make firmware
       - name: Run TinyHAL WASI smoke check
         run: make tinyhal-wasi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: firmware
           path: |
@@ -208,17 +208,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: tinygo/tinygo:0.43.0
+      image: tinygo/tinygo:0.45.0
       # Actions writes runner-mounted files; the image defaults to a different UID.
       options: --user 0
     defaults:
       run:
         working-directory: bubbletea
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Trust the mounted checkout for TinyGo VCS stamping
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26.0'
           cache-dependency-path: bubbletea/go.sum
@@ -228,7 +228,7 @@ jobs:
         run: make prepare test
       - name: Build Bubble Tea Feather firmware
         run: make firmware
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: bubbletea
           path: |
