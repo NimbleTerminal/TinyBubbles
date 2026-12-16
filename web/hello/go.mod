@@ -7,8 +7,8 @@ require (
 	charm.land/bubbletea/v2 v2.3.0
 	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94
 	nimbleterminal.dev/booba v0.14.0
-	nimbleterminal.dev/tinybubbles v0.2.0
-	nimbleterminal.dev/tinybubbles/bubbletea v0.2.0
+	nimbleterminal.dev/tinybubbles v0.3.0
+	nimbleterminal.dev/tinybubbles/bubbletea v0.3.0
 	tinygo.org/x/drivers v0.37.0
 )
 
@@ -31,7 +31,7 @@ require (
 	github.com/xo/terminfo v1.3.1 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
-	nimbleterminal.dev/tinybubbles/tinyghostty v0.2.0 // indirect
+	nimbleterminal.dev/tinybubbles/tinyghostty v0.3.0 // indirect
 	tinygo.org/x/tinyfont v0.7.0 // indirect
 )
 
@@ -42,8 +42,8 @@ replace nimbleterminal.dev/tinybubbles/bubbletea => ../../bubbletea
 tool nimbleterminal.dev/booba/cmd/booba-assets
 
 require (
-	nimbleterminal.dev/tinybubbles/tinyghostty/web v0.2.0
-	nimbleterminal.dev/tinybubbles/web v0.2.0
+	nimbleterminal.dev/tinybubbles/tinyghostty/web v0.3.0
+	nimbleterminal.dev/tinybubbles/web v0.3.0
 )
 
 replace nimbleterminal.dev/tinybubbles/web => ..

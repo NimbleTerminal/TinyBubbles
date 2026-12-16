@@ -8,8 +8,8 @@ require (
 	github.com/charmbracelet/colorprofile v0.4.3
 	nimbleterminal.dev/booba v0.14.0
 	nimbleterminal.dev/ntpicture v0.3.1
-	nimbleterminal.dev/tinybubbles v0.2.0
-	nimbleterminal.dev/tinybubbles/bubbletea v0.2.0
+	nimbleterminal.dev/tinybubbles v0.3.0
+	nimbleterminal.dev/tinybubbles/bubbletea v0.3.0
 )
 
 require (

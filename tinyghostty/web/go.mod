@@ -5,10 +5,10 @@ go 1.26.8
 require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.3.0
-	nimbleterminal.dev/tinybubbles v0.2.0
-	nimbleterminal.dev/tinybubbles/bubbletea v0.2.0
-	nimbleterminal.dev/tinybubbles/tinyghostty v0.2.0
-	nimbleterminal.dev/tinybubbles/web v0.2.0
+	nimbleterminal.dev/tinybubbles v0.3.0
+	nimbleterminal.dev/tinybubbles/bubbletea v0.3.0
+	nimbleterminal.dev/tinybubbles/tinyghostty v0.3.0
+	nimbleterminal.dev/tinybubbles/web v0.3.0
 	tinygo.org/x/drivers v0.37.0
 )
 

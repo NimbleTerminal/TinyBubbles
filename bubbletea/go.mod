@@ -27,7 +27,7 @@ require (
 
 require (
 	charm.land/bubbles/v2 v2.2.2
-	nimbleterminal.dev/tinybubbles v0.2.0
+	nimbleterminal.dev/tinybubbles v0.3.0
 	tinygo.org/x/drivers v0.37.0
 )
 

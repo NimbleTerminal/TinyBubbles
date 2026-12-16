@@ -6,8 +6,8 @@ require (
 	charm.land/bubbletea/v2 v2.3.0
 	github.com/charmbracelet/x/term v0.2.2
 	github.com/creack/pty v1.1.24
-	nimbleterminal.dev/tinybubbles v0.2.0
-	nimbleterminal.dev/tinybubbles/bubbletea v0.2.0
+	nimbleterminal.dev/tinybubbles v0.3.0
+	nimbleterminal.dev/tinybubbles/bubbletea v0.3.0
 )
 
 require (

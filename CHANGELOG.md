@@ -7,6 +7,19 @@ release may change public APIs; the notes will say so.
 
 ## Unreleased
 
+## v0.3.0 - 2026-12-16
+
+### Added
+
+- [TinyGhostty](tinyghostty/README.md) embeds a Ghostty VT terminal in a
+  TinyBubbles cell buffer. Try the interactive shell in the TinyGhostty tab
+  of the [live gallery](https://nimbleterminal.github.io/TinyBubbles/).
+  Local builds require a separately built `libghostty-vt`.
+- Browser demos can set `Demo.TextInput` to accept typing beyond their help
+  bindings. Other demos still accept only enabled shortcuts.
+- CI links TinyGhostty smoke binaries for Cortex-M, ESP32-C3, and ESP32-S3.
+  These targets have not been tested on hardware.
+
 ### Changed
 
 - **Booba module path.** The `web`, `web/hello`, `tinyghostty/web`, and
