@@ -1,6 +1,6 @@
 # tinyghostty needs static libghostty-vt archives in lib/; run make lib first.
 # It is not part of the root make ci because it needs Zig and a Ghostty checkout.
-GOTOOLCHAIN ?= go1.26.0
+GOTOOLCHAIN ?= go1.27.0
 export GOTOOLCHAIN
 TINYGO ?= tinygo
 ZIG ?= zig

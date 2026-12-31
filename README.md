@@ -13,7 +13,7 @@
 interactive terminal apps. TinyBubbles lets you use it on a tiny screen and try
 the same Go UI in your browser.
 
-Bubble Tea v2.3 is the primary runtime. [TinyTea](RUNTIMES.md) is an optional,
+Bubble Tea v2.4 is the primary runtime. [TinyTea](RUNTIMES.md) is an optional,
 smaller replacement with limited functionality. Both use the same cells,
 fonts, and renderer.
 
@@ -32,7 +32,7 @@ or reusable cell buffers with custom fonts, including large glyphs and counters.
 
 | Component | Description |
 | :--- | :--- |
-| [Bubble Tea backend](bubbletea/README.md) | Real Bubble Tea v2.3 Program with a Displayer renderer. |
+| [Bubble Tea backend](bubbletea/README.md) | Real Bubble Tea v2.4 Program with a Displayer renderer. |
 | [TinyTea](RUNTIMES.md) | Optional cooperative subset with a similar model API for smaller devices. |
 | [Widgets](widgets/README.md) | Lists, value and choice pickers, dialogs, progress, status, and scrollable text. |
 | [TinyCharts](tinycharts/README.md) | Sparklines, Braille/arc/box streamlines, bar charts, and logic analyzer waveforms. |
@@ -54,7 +54,7 @@ make web-serve
 ```
 
 Open <http://127.0.0.1:8080>. This needs Go and Python 3; the build selects
-Go 1.26.8. Pick a display, pop bubbles, change colors, or pause the animation.
+Go 1.27.5. Pick a display, pop bubbles, change colors, or pause the animation.
 Explore the [demo gallery](#demo-apps), from individual widgets to a composed
 settings screen and an interactive layout playground. Hello World also lets you
 switch between Bubble Tea and TinyTea.
@@ -67,7 +67,7 @@ make settings       # Three-button Feather settings firmware only
 make hello-preview  # Desktop PNG/GIF of the shared greeting
 ```
 
-The firmware build selects Go 1.26.0 and applies the bare-metal portability
+The firmware build selects Go 1.27.0 and applies the bare-metal portability
 patches. See the [backend guide](bubbletea/README.md) for flash instructions and
 the [device guide](DEVICES.md) for wiring and board setup.
 
@@ -187,11 +187,11 @@ There are five Go modules. Root checks do not run the nested modules' tests:
 
 | Module | Toolchain and role |
 | :--- | :--- |
-| Root | Go 1.24 language version; renderer, layout, widgets, `tinycharts`, `tinyhal`, and TinyTea; no Bubble Tea dependency. |
-| `bubbletea/` | Go 1.26.0 and TinyGo 0.45; Bubble Tea v2.3 firmware with portability patches. |
-| `web/` | Go 1.26.8; reusable canvas, LEDs, Booba actions, and scaffold tool. |
+| Root | Go 1.27; renderer, layout, widgets, `tinycharts`, `tinyhal`, and TinyTea; no Bubble Tea dependency. |
+| `bubbletea/` | Go 1.27 and TinyGo 0.45; Bubble Tea v2.4 firmware with portability patches. |
+| `web/` | Go 1.27; reusable canvas, LEDs, Booba actions, and scaffold tool. |
 | `web/hello/` | Demo gallery consumer of the harness. TinyGo WASM uses a 128 KiB stack. |
-| `devices/terminal/` | Go 1.26.8; hello display in a terminal via ntpicture, native and `wasip1` with Go or TinyGo. |
+| `devices/terminal/` | Go 1.27; hello display in a terminal via ntpicture, native and `wasip1` with Go or TinyGo. |
 
 Other TinyGo display projects can use the [browser harness](web/README.md) without
 TinyBubbles cells or fonts. Presets come from Go; the tool generates the page

@@ -3,7 +3,7 @@
 [Back to the README](README.md)
 
 TinyBubbles supplies display rendering, fonts, themes, and device-focused UI.
-**Bubble Tea v2.3 is the primary runtime.** TinyTea is an optional cooperative
+**Bubble Tea v2.4 is the primary runtime.** TinyTea is an optional cooperative
 replacement for smaller memory budgets. Both support small-screen widgets and
 custom cell views; choosing a runtime does not limit font sizes or layout.
 
@@ -23,7 +23,7 @@ custom cell views; choosing a runtime does not limit font sizes or layout.
 | Quit | Upstream Quit command | Quit command; directly sent QuitMsg queues shutdown for Step |
 | Errors | Run fails fast; adapter cancels on display failure | Run fails fast; a custom Step loop can retry display errors |
 | Terminal behavior | Terminal features unsupported by display backend | No terminal features |
-| Toolchains | TinyGo 0.45, Go 1.26; vendored portability patches | TinyGo 0.45; lightweight root module uses Go 1.24 language level |
+| Toolchains | TinyGo 0.45, Go 1.27; vendored portability patches | TinyGo 0.45; lightweight root module uses Go 1.27 |
 
 TinyTea is not binary-compatible with `tea.Model`. Change imports and recompile;
 models that use unsupported Bubble Tea helpers need adaptation. Libraries that

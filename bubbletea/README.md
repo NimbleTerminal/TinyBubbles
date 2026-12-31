@@ -1,6 +1,6 @@
-# Bubble Tea v2.3 display backend
+# Bubble Tea v2.4 display backend
 
-This primary backend module runs the **actual `charm.land/bubbletea/v2` v2.3.0 Program**
+This primary backend module runs the **actual `charm.land/bubbletea/v2` v2.4.2 Program**
 with TinyBubbles' Displayer renderer. Bubble Tea owns the event loop, commands,
 goroutines, timers, and message delivery. The rendering core and optional [TinyTea replacement](../RUNTIMES.md) remain
 independent of Bubble Tea dependencies.
@@ -21,8 +21,16 @@ uses `WithoutRenderer()` and public model/program APIs.
 
 ## Build and test
 
-Use **TinyGo 0.45.0 and Go 1.26.x**. Bubble Tea requires Go 1.26.
-The root module requires Go 1.24.
+Use **TinyGo 0.45.0 and Go 1.27.x**.
+
+TinyGo 0.45.0 cannot compile upstream Ultraviolet, which Bubble Tea imports, with
+Go 1.27 ([tinygo#5684](https://github.com/tinygo-org/tinygo/issues/5684)). This module
+replaces it with a fork that can. Go ignores a dependency's `replace`, so a TinyGo
+program that imports this module needs the same line in its own `go.mod`:
+
+```
+replace github.com/charmbracelet/ultraviolet => github.com/neomantra/ultraviolet v0.0.0-20261231014519-868b075fce4e
+```
 
 From this directory:
 
@@ -36,18 +44,18 @@ make settings      # build/bubbletea-feather-settings.bin only
 To flash the Reverse TFT Feather from this directory after identifying its port:
 
 ```sh
-GOROOT="$(GOTOOLCHAIN=go1.26.0 go env GOROOT)" tinygo flash \
+GOROOT="$(GOTOOLCHAIN=go1.27.0 go env GOROOT)" tinygo flash \
   -target=../devices/feather-reverse-tft/target.json \
   -port=<current-serial-port> ./devices/feather
 ```
 
-The Makefile selects `GOTOOLCHAIN=go1.26.0` and passes its `GOROOT` to TinyGo.
+The Makefile selects `GOTOOLCHAIN=go1.27.0` and passes its `GOROOT` to TinyGo.
 Go downloads that toolchain if needed. Override `GOTOOLCHAIN` to select another
-Go 1.26 patch release, or `TINYGO` to select the compiler binary.
+Go 1.27 patch release, or `TINYGO` to select the compiler binary.
 
 `./devices/feather` uses the same Reverse TFT Feather configuration and controls
 as the [working demo](../devices/feather-reverse-tft/README.md): D0 pop, D1 color,
-D2 pause. The top-left header reads **BUBBLE TEA 2.3**, identifying this runtime
+D2 pause. The top-left header reads **BUBBLE TEA 2.4**, identifying this runtime
 on the physical screen. `./devices/feather-settings` runs the composed
 [`settings`](settings/model.go) menu over `ButtonPoller`: D0 moves up/decreases
 (with hold-to-repeat), D1 moves down/increases (with hold-to-repeat), and D2
@@ -56,7 +64,7 @@ Building does not flash.
 
 ## Portability changes
 
-Unmodified upstream Bubble Tea v2.3 does **not** currently compile for this
+Unmodified upstream Bubble Tea v2.4 does **not** currently compile for this
 bare-metal target. `prepare.py` patches a disposable, ignored vendor directory;
 module caches and the user's Bubble Tea checkout are untouched. Run `make prepare`
 again after editing local dependencies. Third-party license files stay in vendor.
@@ -79,12 +87,12 @@ Process execution, OS signals, and terminal-only commands are outside its scope.
 
 ## Resource expectations
 
-TinyGo 0.45.0 and Go 1.26.0 reported these sizes for the ESP32-S3 Feather.
+TinyGo 0.45.0 and Go 1.27.0 reported these sizes for the ESP32-S3 Feather.
 
 | Firmware | Flash bytes | Static RAM bytes |
 | --- | ---: | ---: |
-| Greeting with ST7789 and custom fonts | 316,760 | 102,208 |
-| Settings | 329,008 | 102,200 |
+| Greeting with ST7789 and custom fonts | 331,104 | 117,224 |
+| Settings | 343,268 | 117,216 |
 
 These figures exclude dynamic heap use and task stacks.
 

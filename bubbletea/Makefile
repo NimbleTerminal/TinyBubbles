@@ -1,5 +1,5 @@
 TINYGO ?= tinygo
-GOTOOLCHAIN ?= go1.26.0
+GOTOOLCHAIN ?= go1.27.0
 export GOTOOLCHAIN
 
 .PHONY: prepare test firmware settings preview

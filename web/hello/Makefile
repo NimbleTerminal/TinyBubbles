@@ -1,4 +1,4 @@
-GOTOOLCHAIN ?= go1.26.8
+GOTOOLCHAIN ?= go1.27.5
 export GOTOOLCHAIN
 OUT ?= ../../build/web
 TEST_FLAGS := -race

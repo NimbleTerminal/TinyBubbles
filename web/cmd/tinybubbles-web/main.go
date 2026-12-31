@@ -39,12 +39,15 @@ func main() {
 		}
 		data := fmt.Sprintf(`module %s
 
-go 1.26.8
+go 1.27.0
 
 require (
  nimbleterminal.dev/tinybubbles/web %s
- nimbleterminal.dev/booba v0.14.0
+ nimbleterminal.dev/booba v0.16.0
 )
+
+// TinyGo cannot compile upstream Ultraviolet with Go 1.27 (tinygo-org/tinygo#5684).
+replace github.com/charmbracelet/ultraviolet => github.com/neomantra/ultraviolet v0.0.0-20261231014519-868b075fce4e
 
 %s
 tool (

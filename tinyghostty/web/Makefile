@@ -1,6 +1,6 @@
 # The page links libghostty-vt through cgo, which Go's js/wasm lacks, so only
 # TinyGo builds it. Run make -C .. lib first.
-GOTOOLCHAIN ?= go1.26.8
+GOTOOLCHAIN ?= go1.27.5
 export GOTOOLCHAIN
 TINYGO ?= tinygo
 OUT ?= ../../build/tinyghostty-web

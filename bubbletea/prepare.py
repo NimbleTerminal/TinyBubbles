@@ -7,7 +7,7 @@ upstream event loop unchanged; all replacements are terminal/platform plumbing.
 from pathlib import Path
 v=Path(__file__).resolve().parent/'vendor'
 modules=(v/'modules.txt').read_text()
-assert '# charm.land/bubbletea/v2 v2.3.0' in modules, 'port requires Bubble Tea v2.3.0'
+assert '# charm.land/bubbletea/v2 v2.4.2' in modules, 'port requires Bubble Tea v2.4.2'
 exclude={
 'charm.land/bubbletea/v2':['tty_unix.go','signals_unix.go','termios_unix.go'],
 'github.com/charmbracelet/ultraviolet':['terminal_unix.go','tty_unix.go','winch_unix.go','terminal_tabdly.go','terminal_bsdly.go','poll_linux.go'],

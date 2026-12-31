@@ -7,8 +7,8 @@ Kitty graphics where the terminal supports them, or as half-block cells elsewher
 It is a development target: the same model and fonts as the Feather, no hardware.
 
 The program builds natively and for WASI preview 1 with Go or TinyGo. Bubble Tea
-v2.3.0 supports WASI directly. The module uses ntpicture v0.3.1 and
-Booba v0.14.0 (`nimbleterminal.dev/booba`), including its `actions/termhost` package. Both dependencies
+v2.4.2 supports WASI directly. The module uses ntpicture v0.4.0 and
+Booba v0.16.0 (`nimbleterminal.dev/booba`), including its `actions/termhost` package. Both dependencies
 are downloaded as Go modules; no sibling checkouts are needed.
 
 This target no longer imports NTCharts. ntpicture renders the pixels directly;
@@ -23,7 +23,7 @@ TinyGo builds use the Boehm garbage collector (`-gc=boehm`).
 ```sh
 make build          # build/terminal/terminal (native)
 make build-wasip1   # build/terminal/terminal-go.wasm
-make build-tinygo   # build/terminal/terminal-tinygo.wasm, TinyGo 0.45 with Go 1.26.8
+make build-tinygo   # build/terminal/terminal-tinygo.wasm, TinyGo 0.45 with Go 1.27.5
 ./run.sh            # native
 ./run.sh wasip1
 ./run.sh tinygo

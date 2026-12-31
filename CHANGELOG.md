@@ -7,6 +7,17 @@ release may change public APIs; the notes will say so.
 
 ## Unreleased
 
+### Changed
+
+- **Go 1.27.** Every module requires Go 1.27. TinyGo 0.45.0 cannot compile
+  upstream Ultraviolet with it, so the modules that use Bubble Tea replace
+  Ultraviolet with a fork that TinyGo can build. A TinyGo program that imports
+  them needs the [same line](bubbletea/README.md#build-and-test) in its `go.mod`.
+- **Runtime dependencies.** Firmware, web and WASI builds use Bubble Tea v2.4.2.
+  The `web`, `web/hello`, `tinyghostty/web`, and `devices/terminal` modules, and
+  the `tinybubbles-web` scaffold template, use Booba v0.16.0. The terminal target
+  uses ntpicture v0.4.0.
+
 ## v0.3.0 - 2026-12-16
 
 ### Added

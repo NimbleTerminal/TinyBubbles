@@ -4,7 +4,7 @@ TinyGo compiles Go for microcontrollers. Bubble Tea is a Go framework for
 interactive terminal apps. TinyBubbles brings Bubble Tea to small displays and
 runs the same UI in a browser for development.
 
-**Use Bubble Tea v2.3 by default.** TinyTea is an optional smaller runtime with
+**Use Bubble Tea v2.4 by default.** TinyTea is an optional smaller runtime with
 limited functionality. Read [RUNTIMES.md](RUNTIMES.md) before changing runtime
 behavior or dependencies.
 
@@ -45,7 +45,7 @@ for boards, and [web/README.md](web/README.md) for the browser bridge.
 ## Shared code and widgets
 
 - Keep the core small and free of terminal, OS, and browser dependencies.
-  TinyGo 0.45.0 is the minimum compiler; the root module requires Go 1.24 and uses Go 1.23 syntax.
+  TinyGo 0.45.0 is the minimum compiler; every module requires Go 1.27.
 - Accept `drivers.Displayer`: `Size`, `SetPixel`, and `Display`. Detect optional
   `FillRectangle(..., color.RGBA) error` with a type assertion. Keep the pixel fallback.
 - Keep `machine`, buses, pins, power, and rotation in device mains or board packages with board
@@ -90,7 +90,7 @@ visible grid without ANSI interpretation. See [widgets/README.md](widgets/README
 Bubble Tea owns its event loop, commands, goroutines, and timers. Device code
 injects keys and custom messages through `Program.Send`. Use `CellView()`
 for styled cells and custom fonts; plain view content is clipped text without
-ANSI interpretation. The firmware backend uses upstream v2.3 plus patches in
+ANSI interpretation. The firmware backend uses upstream v2.4 plus patches in
 an ignored vendor directory. Run `make -C bubbletea prepare` after changing
 local dependencies; never patch the module cache or another checkout.
 
@@ -184,8 +184,8 @@ make -C bubbletea test          # refresh vendored dependencies and test the ada
 make -C devices/terminal check  # tidy, vet, test, and build the terminal target (native + wasip1)
 ```
 
-Root tests do not cover the nested modules. Firmware selects Go 1.26.0; web and
-the terminal target select Go 1.26.8. Web tests need Node.js 22+. Docs and asset builds need Python 3.
+Root tests do not cover the nested modules. Firmware selects Go 1.27.0; web and
+the terminal target select Go 1.27.5. Web tests need Node.js 22+. Docs and asset builds need Python 3.
 Use `TINYGO=/path/to/tinygo` to select a compiler. Rebuild when switching WASM
 compilers so `wasm_exec.js` matches the binary.
 

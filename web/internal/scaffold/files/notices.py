@@ -28,7 +28,10 @@ while modules.strip():
             include(module["Path"] + " " + source.get("Version", "local"), path)
 
 goroot = subprocess.check_output(["go", "env", "GOROOT"], text=True).strip()
-include("Go runtime", Path(goroot) / "LICENSE")
+license = Path(goroot) / "LICENSE"
+if not license.is_file():  # Homebrew's GOROOT is libexec; the license is beside it.
+    license = Path(goroot).parent / "LICENSE"
+include("Go runtime", license)
 for path in sorted((Path(__file__).parent / "licenses").glob("*.txt")):
     include("Browser dependency: " + path.stem, path)
 if len(sys.argv) > 2:

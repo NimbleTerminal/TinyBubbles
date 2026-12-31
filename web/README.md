@@ -5,9 +5,9 @@
 LEDs, HTML controls from a Bubbles help map, and a shared page and build scaffold.
 It does not require TinyBubbles cells, fonts, or the displaytea adapter.
 
-The web module uses Go 1.26.8, Booba v0.14.0, and upstream Bubble Tea v2.3.0.
+The web module uses Go 1.27, Booba v0.16.0, and upstream Bubble Tea v2.4.2.
 When upgrading an existing app, remove the Bubble Tea `replace` directive
-and run `go mod tidy`. The root module uses Go 1.24 without Bubble Tea.
+and run `go mod tidy`. The root module does not use Bubble Tea.
 
 ## Try the gallery
 
@@ -54,6 +54,13 @@ tool (
 )
 ```
 
+For TinyGo builds, also replace Ultraviolet, as the generated `go.mod` does
+([why](../bubbletea/README.md#build-and-test)):
+
+```go
+replace github.com/charmbracelet/ultraviolet => github.com/neomantra/ultraviolet v0.0.0-20261231014519-868b075fce4e
+```
+
 Require `nimbleterminal.dev/tinybubbles/web v0.3.0`, or use a local replace
 when developing the harness. Do not change your
 hardware application's root module. To generate a site without keeping local
@@ -73,7 +80,7 @@ The consumer Makefile can include `application.mk` from the harness module; see
 `make serve` builds before serving. Go and TinyGo builds install matching
 `wasm_exec.js` files. Never mix their binaries and runtime shims.
 
-Builds need Go 1.26.8 and Python 3. Harness JavaScript tests need Node.js 22+.
+Builds need Go 1.27 and Python 3. Harness JavaScript tests need Node.js 22+.
 Only `index.html` and `style.css` are consumer-owned page files. `SITE` overrides
 those two files; JavaScript, logos, licenses, and notices always come from the
 current harness during the build. Old scaffolded copies of `main.js`, `keys.js`,
