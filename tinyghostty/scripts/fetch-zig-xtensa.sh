@@ -5,7 +5,8 @@
 #
 # Upstream Zig 0.17 has no esp32s3 CPU. kassane/zig-espressif-bootstrap builds
 # Zig 0.17.0 on Espressif's LLVM fork; this pins one release and checks its
-# sha256. The fork is maintained outside Zig and Espressif.
+# sha256. The fork is maintained outside Zig and Espressif, and it can replace a
+# release's files under the same tag, as it did on 2026-12-28.
 set -eu
 
 tag=0.17.0-xtensa
@@ -13,9 +14,9 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 dir=${1:-$here/.tools/zig-xtensa}
 
 case $(uname -s)-$(uname -m) in
-Darwin-arm64) host=aarch64-macos sum=ad389106a954daba4527f6d176beab17048b1024f264b37adc21003fb5e31d65 ;;
-Linux-aarch64 | Linux-arm64) host=aarch64-linux-musl sum=caf295687d16d1cf939d709faeafc56c499f6735394baf42f187ea3ea1db7c6e ;;
-Linux-x86_64) host=x86_64-linux-musl sum=aeb04ec3b091c040dd6201f923c3f779ae13c06c9556b3d8a571f489bbe23031 ;;
+Darwin-arm64) host=aarch64-macos sum=9be0720ee8af08972a0a6d84a9b830be1625a15b4ec2bdc21cfb254fc05e62ae ;;
+Linux-aarch64 | Linux-arm64) host=aarch64-linux-musl sum=aef1de2ba9bacfc7d25582194d7f2e26ad1845d6fc57379cf8dd85f1e7bbf2c3 ;;
+Linux-x86_64) host=x86_64-linux-musl sum=1dc2bbcfcb48b38a88e732f2169fec25707c3f592c1202012ac65c464d8edb80 ;;
 *) echo "no $tag build for $(uname -s) $(uname -m); build kassane/zig-espressif-bootstrap and set ZIG_XTENSA" >&2; exit 2 ;;
 esac
 name=zig-relsafe-$host-baseline
