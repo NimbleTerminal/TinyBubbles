@@ -41,6 +41,8 @@ jobs:
           repository: ghostty-org/ghostty
           ref: v1.4.0
           path: build/ghostty
+      - name: Get aro from Ghostty's mirror instead of Codeberg
+        run: tinyghostty/scripts/fetch-aro.sh
       - name: Build libghostty-vt for the TinyGhostty tab
         env:
           ZIG_VERSION: 0.17.0
@@ -104,6 +106,8 @@ jobs:
           curl -fsSL -o /tmp/zig.tar.xz "https://ziglang.org/download/$ZIG_VERSION/zig-x86_64-linux-$ZIG_VERSION.tar.xz"
           echo "$ZIG_SHA256  /tmp/zig.tar.xz" | sha256sum -c -
           mkdir -p /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1
+      - name: Get aro from Ghostty's mirror instead of Codeberg
+        run: tinyghostty/scripts/fetch-aro.sh
       - name: Build libghostty-vt for Cortex-M, ESP32-C3, and ESP32-S3
         run: make -C tinyghostty lib-cortexm lib-esp32c3 lib-esp32s3 GHOSTTY_SRC="$GITHUB_WORKSPACE/build/ghostty" ZIG=/opt/zig/zig
       - name: Link the vt smoke binary for CLUE, ESP32-C3, and ESP32-S3
