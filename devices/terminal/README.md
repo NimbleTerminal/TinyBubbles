@@ -18,7 +18,7 @@ cell grids and is not needed for this pixel framebuffer.
 ## Build and run
 
 Run from this directory. The WASI builds run under [wasmtime](https://wasmtime.dev).
-TinyGo builds use the Boehm garbage collector (`-gc=boehm`).
+TinyGo builds use the Boehm garbage collector (`-gc=boehm`) and 128 KB goroutine stacks.
 
 ```sh
 make build          # build/terminal/terminal (native)

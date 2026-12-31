@@ -18,6 +18,12 @@ release may change public APIs; the notes will say so.
   the `tinybubbles-web` scaffold template, use Booba v0.16.0. The terminal target
   uses ntpicture v0.4.0.
 
+### Fixed
+
+- **Terminal demo built with TinyGo.** `make -C devices/terminal build-tinygo` gives
+  each goroutine a 128 KB stack, as the web builds do. With TinyGo's default of
+  64 KB the program stopped at start with `fatal error: stack overflow`.
+
 ## v0.3.0 - 2026-12-16
 
 ### Added
