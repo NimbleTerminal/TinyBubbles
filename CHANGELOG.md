@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, a minor
 release may change public APIs; the notes will say so.
 
-## Unreleased
+## v0.4.0 - 2027-01-01
 
 ### Changed
 

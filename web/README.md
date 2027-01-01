@@ -43,7 +43,7 @@ go tool tinybubbles-web --module example.org/player/web \
 This creates `go.mod`, a Makefile, `index.html`, and `style.css`. Add your Go
 main under `cmd/demo`, then run `go mod tidy` and `make serve` in the new module.
 Existing page and build files are left alone unless you pass `--force`.
-An existing `go.mod` is always preserved, even with `--force`. For a release, use `--harness-version v0.3.0` instead of `--local-harness`.
+An existing `go.mod` is always preserved, even with `--force`. For a release, use `--harness-version v0.4.0` instead of `--local-harness`.
 
 In an existing web module, add these tools and the harness dependency:
 
@@ -61,7 +61,7 @@ For TinyGo builds, also replace Ultraviolet, as the generated `go.mod` does
 replace github.com/charmbracelet/ultraviolet => github.com/neomantra/ultraviolet v0.0.0-20261231014519-868b075fce4e
 ```
 
-Require `nimbleterminal.dev/tinybubbles/web v0.3.0`, or use a local replace
+Require `nimbleterminal.dev/tinybubbles/web v0.4.0`, or use a local replace
 when developing the harness. Do not change your
 hardware application's root module. To generate a site without keeping local
 copies of the harness assets:

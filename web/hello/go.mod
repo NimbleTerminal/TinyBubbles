@@ -21,7 +21,7 @@ require (
 	github.com/xo/terminfo v1.3.1 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
-	nimbleterminal.dev/tinybubbles/tinyghostty v0.3.0 // indirect
+	nimbleterminal.dev/tinybubbles/tinyghostty v0.4.0 // indirect
 	tinygo.org/x/tinyfont v0.7.0 // indirect
 )
 
@@ -36,10 +36,10 @@ require (
 	charm.land/bubbletea/v2 v2.4.2
 	github.com/charmbracelet/ultraviolet v0.0.0-20261229074204-f495e02b24d4
 	nimbleterminal.dev/booba v0.16.1
-	nimbleterminal.dev/tinybubbles v0.3.0
-	nimbleterminal.dev/tinybubbles/bubbletea v0.3.0
-	nimbleterminal.dev/tinybubbles/tinyghostty/web v0.3.0
-	nimbleterminal.dev/tinybubbles/web v0.3.0
+	nimbleterminal.dev/tinybubbles v0.4.0
+	nimbleterminal.dev/tinybubbles/bubbletea v0.4.0
+	nimbleterminal.dev/tinybubbles/tinyghostty/web v0.4.0
+	nimbleterminal.dev/tinybubbles/web v0.4.0
 	tinygo.org/x/drivers v0.37.0
 )
 
