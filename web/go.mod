@@ -6,7 +6,7 @@ require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.2
 	github.com/charmbracelet/ultraviolet v0.0.0-20261229074204-f495e02b24d4
-	nimbleterminal.dev/booba v0.16.0
+	nimbleterminal.dev/booba v0.16.1
 )
 
 require (

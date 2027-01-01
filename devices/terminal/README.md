@@ -8,7 +8,7 @@ It is a development target: the same model and fonts as the Feather, no hardware
 
 The program builds natively and for WASI preview 1 with Go or TinyGo. Bubble Tea
 v2.4.2 supports WASI directly. The module uses ntpicture v0.4.0 and
-Booba v0.16.0 (`nimbleterminal.dev/booba`), including its `actions/termhost` package. Both dependencies
+Booba v0.16.1 (`nimbleterminal.dev/booba`), including its `actions/termhost` package. Both dependencies
 are downloaded as Go modules; no sibling checkouts are needed.
 
 This target no longer imports NTCharts. ntpicture renders the pixels directly;

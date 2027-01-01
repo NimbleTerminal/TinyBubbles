@@ -5,7 +5,7 @@
 LEDs, HTML controls from a Bubbles help map, and a shared page and build scaffold.
 It does not require TinyBubbles cells, fonts, or the displaytea adapter.
 
-The web module uses Go 1.27, Booba v0.16.0, and upstream Bubble Tea v2.4.2.
+The web module uses Go 1.27, Booba v0.16.1, and upstream Bubble Tea v2.4.2.
 When upgrading an existing app, remove the Bubble Tea `replace` directive
 and run `go mod tidy`. The root module does not use Bubble Tea.
 

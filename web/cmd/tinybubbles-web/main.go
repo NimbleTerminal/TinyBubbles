@@ -43,7 +43,7 @@ go 1.27.0
 
 require (
  nimbleterminal.dev/tinybubbles/web %s
- nimbleterminal.dev/booba v0.16.0
+ nimbleterminal.dev/booba v0.16.1
 )
 
 // TinyGo cannot compile upstream Ultraviolet with Go 1.27 (tinygo-org/tinygo#5684).

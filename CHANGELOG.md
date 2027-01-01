@@ -15,7 +15,7 @@ release may change public APIs; the notes will say so.
   them needs the [same line](bubbletea/README.md#build-and-test) in its `go.mod`.
 - **Runtime dependencies.** Firmware, web and WASI builds use Bubble Tea v2.4.2.
   The `web`, `web/hello`, `tinyghostty/web`, and `devices/terminal` modules, and
-  the `tinybubbles-web` scaffold template, use Booba v0.16.0. The terminal target
+  the `tinybubbles-web` scaffold template, use Booba v0.16.1. The terminal target
   uses ntpicture v0.4.0.
 
 ### Fixed
